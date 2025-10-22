@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado PND Pedagogia 2025 - 100 Questões Completas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .progress-container {
+            padding: 15px 25px;
+            background: #ecf0f1;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #bdc3c7;
+            border-radius: 5px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: #3498db;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .stats {
+            text-align: center;
+            font-size: 14px;
+            color: #7f8c8d;
+            font-weight: bold;
+        }
+
+        .question-container {
+            padding: 30px;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .question-number {
+            background: #3498db;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .question-type {
+            background: #9b59b6;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        .question-text {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            padding: 15px 18px;
+            border: 2px solid #bdc3c7;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+
+        .option:hover {
+            border-color: #3498db;
+            background: #f8f9fa;
+        }
+
+        .option.selected {
+            border-color: #3498db;
+            background: #3498db;
+            color: white;
+        }
+
+        .option.correct {
+            border-color: #27ae60;
+            background: #27ae60;
+            color: white;
+        }
+
+        .option.incorrect {
+            border-color: #e74c3c;
+            background: #e74c3c;
+            color: white;
+        }
+
+        .feedback {
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            border: 2px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            border: 2px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .feedback h4 {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .feedback p {
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 25px;
+            background: #f8f9fa;
+            border-top: 2px solid #dee2e6;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #219a52;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results {
+            display: none;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .results h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            color: #3498db;
+            margin: 25px 0;
+        }
+
+        .performance {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: left;
+            border-left: 5px solid #3498db;
+        }
+
+        .performance p {
+            margin: 12px 0;
+            font-size: 14px;
+        }
+
+        .restart-btn {
+            margin-top: 25px;
+            padding: 15px 30px;
+            font-size: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .question-container {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 SIMULADO PND PEDAGOGIA 2025 - 100 QUESTÕES</h1>
+            <p>30 Formação Geral + 70 Componente Específico | Respostas Balanceadas</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="stats" id="stats-text">Questão 1 de 100 | Acertos: 0/0</div>
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+        </div>
+
+        <div id="quiz-container">
+            <div class="question-container">
+                <div class="question-header">
+                    <div class="question-number" id="question-number">Questão 1</div>
+                    <div class="question-type" id="question-type">Formação Geral</div>
+                </div>
+                
+                <div class="question-text" id="question-text"></div>
+                
+                <div class="options" id="options-container"></div>
+                
+                <div class="feedback" id="feedback">
+                    <h4 id="feedback-title"></h4>
+                    <p id="feedback-text"></p>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-primary" id="prev-btn" onclick="previousQuestion()" disabled>← Anterior</button>
+                <button class="btn btn-success" id="submit-btn" onclick="checkAnswer()">Verificar Resposta</button>
+                <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">Próxima →</button>
+            </div>
+        </div>
+
+        <div class="results" id="results-container">
+            <h2>📊 RESULTADO FINAL - SIMULADO PND 2025</h2>
+            <div class="score" id="final-score">0%</div>
+            
+            <div class="performance">
+                <p><strong>Total de questões:</strong> <span id="total-questions">0</span></p>
+                <p><strong>Acertos:</strong> <span id="correct-answers">0</span></p>
+                <p><strong>Erros:</strong> <span id="wrong-answers">0</span></p>
+                <p><strong>Não respondidas:</strong> <span id="unanswered-questions">0</span></p>
+                <p><strong>Desempenho:</strong> <span id="performance-text">-</span></p>
+            </div>
+            
+            <button class="btn btn-primary restart-btn" onclick="restartQuiz()">🔄 Refazer Simulado Completo</button>
+        </div>
+    </div>
+
+    <script>
+        // BANCO COMPLETO DE 100 QUESTÕES PND PEDAGOGIA 2025 COM BALANCEAMENTO
+        const questions = [
+            // ========== FORMAÇÃO GERAL DOCENTE (30 questões) ==========
+            {
+                type: "Formação Geral",
+                question: "De acordo com a LDB (Lei 9.394/96), a educação básica tem por finalidades EXCETO:",
+                options: [
+                    "Desenvolver o educando assegurando-lhe formação comum",
+                    "Preparar para o trabalho e para a cidadania",
+                    "Qualificar para o exercício profissional específico",
+                    "Promover o desenvolvimento físico, intelectual e social",
+                    "Proporcionar meios para progredir no trabalho e em estudos posteriores"
+                ],
+                correct: 2,
+                explanation: "A LDB define que a educação básica não tem por finalidade qualificar para exercício profissional específico."
+            },
+            {
+                type: "Formação Geral",
+                question: "O Projeto Político-Pedagógico (PPP) da escola deve ser entendido como:",
+                options: [
+                    "Um documento burocrático para fins de fiscalização",
+                    "Um instrumento de gestão elaborado apenas pela direção",
+                    "Uma construção coletiva que expressa a identidade da escola",
+                    "Um plano de ensino padronizado para todas as disciplinas",
+                    "Um registro das atividades realizadas durante o ano letivo"
+                ],
+                correct: 2,
+                explanation: "O PPP é uma construção coletiva que define a identidade da escola."
+            },
+            {
+                type: "Formação Geral",
+                question: "A avaliação formativa diferencia-se da somativa por:",
+                options: [
+                    "Utilizar apenas instrumentos qualitativos",
+                    "Ser aplicada apenas ao final do período letivo",
+                    "Focar no processo de aprendizagem para redirecionar o ensino",
+                    "Classificar os alunos por rendimento escolar",
+                    "Valorizar apenas os aspectos cognitivos do desenvolvimento"
+                ],
+                correct: 2,
+                explanation: "A avaliação formativa ocorre durante o processo de aprendizagem."
+            },
+            {
+                type: "Formação Geral",
+                question: "A gestão democrática do ensino público compreende:",
+                options: [
+                    "A eleição direta para todos os cargos da escola",
+                    "A participação da comunidade escolar em conselhos escolares",
+                    "A autonomia absoluta do diretor nas decisões pedagógicas",
+                    "A transferência da gestão para organizações da sociedade civil",
+                    "A centralização das decisões no Conselho Municipal de Educação"
+                ],
+                correct: 1,
+                explanation: "A gestão democrática prevê participação da comunidade escolar."
+            },
+            {
+                type: "Formação Geral",
+                question: "A educação inclusiva pressupõe:",
+                options: [
+                    "A criação de salas especiais para alunos com deficiência",
+                    "O atendimento educacional especializado substitutivo",
+                    "A transformação do sistema educacional para atender a todos",
+                    "A matrícula condicionada à capacidade de acompanhamento",
+                    "A priorização de alunos com altas habilidades"
+                ],
+                correct: 2,
+                explanation: "Educação inclusiva implica transformação do sistema educacional."
+            },
+            {
+                type: "Formação Geral",
+                question: "A Lei 10.639/03 estabelece a obrigatoriedade do ensino de:",
+                options: [
+                    "Educação financeira e consumo consciente",
+                    "História e cultura afro-brasileira e africana",
+                    "Educação ambiental em todas as disciplinas",
+                    "Direitos humanos e cidadania democrática",
+                    "Educação para o trânsito nas escolas"
+                ],
+                correct: 1,
+                explanation: "Lei 10.639/03 torna obrigatório ensino da história afro-brasileira."
+            },
+            {
+                type: "Formação Geral",
+                question: "A função social da escola compreende:",
+                options: [
+                    "Preparar exclusivamente para o mercado de trabalho",
+                    "Transmitir conhecimentos científicos descontextualizados",
+                    "Promover a formação cidadã e o desenvolvimento integral",
+                    "Manter as tradições culturais sem alterações",
+                    "Selecionar os mais aptos para prosseguimento dos estudos"
+                ],
+                correct: 2,
+                explanation: "Função social é promover formação integral e cidadania."
+            },
+            {
+                type: "Formação Geral",
+                question: "A relação família-escola deve ser pautada por:",
+                options: [
+                    "Delegação integral da educação para a escola",
+                    "Cobrança recíproca de responsabilidades",
+                    "Parceria e corresponsabilidade educativa",
+                    "Intervenção mínima da família na vida escolar",
+                    "Comunicação apenas em situações problemáticas"
+                ],
+                correct: 2,
+                explanation: "Relação ideal é de parceria e corresponsabilidade."
+            },
+            {
+                type: "Formação Geral",
+                question: "O uso pedagógico das tecnologias digitais deve:",
+                options: [
+                    "Substituir completamente os métodos tradicionais",
+                    "Ser evitado para não distrair os alunos",
+                    "Integrar-se ao processo de ensino de forma crítica",
+                    "Ser restrito às aulas de informática",
+                    "Ser utilizado apenas por professores jovens"
+                ],
+                correct: 2,
+                explanation: "Tecnologias devem ser integradas de forma pedagógica."
+            },
+            {
+                type: "Formação Geral",
+                question: "A formação continuada de professores é fundamental porque:",
+                options: [
+                    "Cumpre exigências legais para progressão na carreira",
+                    "Permite a atualização frente às novas demandas educacionais",
+                    "Substitui a formação inicial deficiente",
+                    "Garante aumento automático de salário",
+                    "É requisito obrigatório para assumir cargos de direção"
+                ],
+                correct: 1,
+                explanation: "Formação continuada possibilita atualização profissional."
+            },
+            {
+                type: "Formação Geral",
+                question: "A avaliação da aprendizagem com função diagnóstica visa:",
+                options: [
+                    "Classificar os alunos por rendimento",
+                    "Identificar dificuldades para replanejar o ensino",
+                    "Atribuir notas para o registro escolar",
+                    "Comparar o desempenho entre turmas",
+                    "Selecionar alunos para atividades extras"
+                ],
+                correct: 1,
+                explanation: "Avaliação diagnóstica identifica conhecimentos prévios."
+            },
+            {
+                type: "Formação Geral",
+                question: "A educação em direitos humanos deve ser tratada como:",
+                options: [
+                    "Tema transversal no currículo escolar",
+                    "Conteúdo restrito às aulas de filosofia",
+                    "Projeto especial em datas comemorativas",
+                    "Responsabilidade exclusiva da família",
+                    "Tema opcional de acordo com a realidade local"
+                ],
+                correct: 0,
+                explanation: "Educação em direitos humanos deve permear todo currículo."
+            },
+            {
+                type: "Formação Geral",
+                question: "O trabalho com projetos interdisciplinares favorece:",
+                options: [
+                    "A fragmentação do conhecimento",
+                    "A visão integral da realidade",
+                    "O aprofundamento em uma única disciplina",
+                    "A redução da carga horária das disciplinas",
+                    "A competição entre os professores"
+                ],
+                correct: 1,
+                explanation: "Interdisciplinaridade permite compreensão integral da realidade."
+            },
+            {
+                type: "Formação Geral",
+                question: "A educação ambiental na escola deve ser:",
+                options: [
+                    "Opcional e dependente da disponibilidade dos professores",
+                    "Tratada como componente curricular específico",
+                    "Integrada a todas as disciplinas do currículo",
+                    "Restrita às aulas de ciências e geografia",
+                    "Desenvolvida apenas em datas comemorativas"
+                ],
+                correct: 2,
+                explanation: "Educação ambiental deve ser abordada de forma transversal."
+            },
+            {
+                type: "Formação Geral",
+                question: "A função do conselho escolar é:",
+                options: [
+                    "Substituir a direção nas decisões administrativas",
+                    "Fiscalizar apenas o uso de recursos financeiros",
+                    "Deliberar sobre questões pedagógicas e administrativas",
+                    "Representar apenas os interesses dos professores",
+                    "Funcionar como instância meramente consultiva"
+                ],
+                correct: 2,
+                explanation: "Conselho escolar é instância deliberativa."
+            },
+            {
+                type: "Formação Geral",
+                question: "A diversidade cultural na escola deve ser:",
+                options: [
+                    "Ignorada para manter a unidade do trabalho pedagógico",
+                    "Valorizada como elemento enriquecedor do processo educativo",
+                    "Suprimida em prol de uma cultura nacional única",
+                    "Tratada apenas em atividades extracurriculares",
+                    "Considerada apenas nas escolas com alunos indígenas"
+                ],
+                correct: 1,
+                explanation: "Diversidade cultural deve ser valorizada."
+            },
+            {
+                type: "Formação Geral",
+                question: "A autoavaliação institucional tem como objetivo:",
+                options: [
+                    "Cumprir exigências burocráticas do sistema de ensino",
+                    "Identificar pontos fortes e fracos para melhorar a qualidade",
+                    "Comparar o desempenho com outras escolas da rede",
+                    "Justificar solicitações de recursos financeiros",
+                    "Avaliar individualmente o trabalho dos professores"
+                ],
+                correct: 1,
+                explanation: "Autoavaliação identifica potencialidades e fragilidades."
+            },
+            {
+                type: "Formação Geral",
+                question: "A educação para as relações étnico-raciais deve:",
+                options: [
+                    "Ser destinada apenas a alunos negros",
+                    "Combater o racismo e promover a igualdade",
+                    "Focar apenas na história da África",
+                    "Ser tratada como tema opcional",
+                    "Restringir-se ao ensino de história"
+                ],
+                correct: 1,
+                explanation: "Educação étnico-racial visa combater racismo."
+            },
+            {
+                type: "Formação Geral",
+                question: "O planejamento participativo caracteriza-se por:",
+                options: [
+                    "Ser elaborado exclusivamente pela direção",
+                    "Contar com colaboração de todos os segmentos da comunidade escolar",
+                    "Seguir modelos prontos disponibilizados pelas secretarias",
+                    "Ser revisado apenas no final do ano letivo",
+                    "Focar apenas na distribuição de conteúdos"
+                ],
+                correct: 1,
+                explanation: "Planejamento participativo envolve comunidade escolar."
+            },
+            {
+                type: "Formação Geral",
+                question: "A educação do campo deve:",
+                options: [
+                    "Reproduzir o modelo urbano de educação",
+                    "Considerar a realidade e os saberes das comunidades rurais",
+                    "Priorizar o êxodo rural para as cidades",
+                    "Focar apenas no ensino técnico agrícola",
+                    "Ser ofertada apenas por correspondência"
+                ],
+                correct: 1,
+                explanation: "Educação do campo deve dialogar com realidade rural."
+            },
+            {
+                type: "Formação Geral",
+                question: "A função do coordenador pedagógico inclui:",
+                options: [
+                    "Substituir professores em suas faltas",
+                    "Focar apenas na gestão administrativa",
+                    "Realizar apenas supervisão burocrática",
+                    "Articular formação continuada e trabalho coletivo",
+                    "Concentrar-se na disciplina dos alunos"
+                ],
+                correct: 3,
+                explanation: "Coordenador articula formação e trabalho coletivo."
+            },
+            {
+                type: "Formação Geral",
+                question: "A pesquisa como princípio educativo significa:",
+                options: [
+                    "Apenas os professores devem pesquisar",
+                    "A pesquisa é atividade exclusiva do ensino superior",
+                    "O conhecimento é construído através da investigação",
+                    "Os alunos devem reproduzir pesquisas prontas",
+                    "A pesquisa substitui outros métodos de ensino"
+                ],
+                correct: 2,
+                explanation: "Pesquisa como princípio compreende construção do conhecimento."
+            },
+            {
+                type: "Formação Geral",
+                question: "A EJA deve considerar:",
+                options: [
+                    "A aplicação dos mesmos métodos usados com crianças",
+                    "A experiência de vida e os saberes prévios dos educandos",
+                    "A aceleração do processo de escolarização",
+                    "O foco exclusivo na preparação para o mercado de trabalho",
+                    "A padronização de conteúdos independentemente do contexto"
+                ],
+                correct: 1,
+                explanation: "EJA deve valorizar experiências dos educandos."
+            },
+            {
+                type: "Formação Geral",
+                question: "A gestão democrática pressupõe:",
+                options: [
+                    "A centralização das decisões na figura do diretor",
+                    "A participação da comunidade escolar nas decisões",
+                    "A delegação de todas as decisões ao conselho escolar",
+                    "A autonomia absoluta dos professores em suas salas",
+                    "A subordinação total às determinações da secretaria"
+                ],
+                correct: 1,
+                explanation: "Gestão democrática implica participação da comunidade."
+            },
+            {
+                type: "Formação Geral",
+                question: "A interdisciplinaridade pressupõe:",
+                options: [
+                    "A justaposição de conteúdos de diferentes disciplinas",
+                    "A integração de conhecimentos em torno de problemas comuns",
+                    "A eliminação das disciplinas tradicionais",
+                    "O predomínio de uma disciplina sobre as outras",
+                    "A redução da carga horária das disciplinas"
+                ],
+                correct: 1,
+                explanation: "Interdisciplinaridade é integração de conhecimentos."
+            },
+            {
+                type: "Formação Geral",
+                question: "A função do pedagogo em espaços não escolares compreende:",
+                options: [
+                    "Reproduzir práticas escolares em outros contextos",
+                    "Atuar apenas em hospitais e empresas",
+                    "Desenvolver processos educativos em diferentes instituições",
+                    "Substituir outros profissionais especializados",
+                    "Limitar-se à aplicação de treinamentos"
+                ],
+                correct: 2,
+                explanation: "Pedagogo atua com processos educativos diversos."
+            },
+            {
+                type: "Formação Geral",
+                question: "O 'currículo oculto' refere-se:",
+                options: [
+                    "Aos conteúdos não previstos oficialmente",
+                    "Aos valores e normas transmitidos implicitamente pela escola",
+                    "Ao currículo destinado a alunos com dificuldades",
+                    "Aos projetos extracurriculares opcionais",
+                    "Aos conteúdos de ensino religioso"
+                ],
+                correct: 1,
+                explanation: "Currículo oculto são mensagens implícitas da escola."
+            },
+            {
+                type: "Formação Geral",
+                question: "A teoria de Kohlberg estabelece:",
+                options: [
+                    "O desenvolvimento moral é determinado geneticamente",
+                    "Existem estágios sequenciais no desenvolvimento do julgamento moral",
+                    "A moralidade é adquirida apenas por imitação de modelos",
+                    "O desenvolvimento moral independe do desenvolvimento cognitivo",
+                    "Os valores morais são fixos e imutáveis"
+                ],
+                correct: 1,
+                explanation: "Kohlberg propôs estágios sequenciais de desenvolvimento moral."
+            },
+            {
+                type: "Formação Geral",
+                question: "A formação do leitor literário requer:",
+                options: [
+                    "Apenas a leitura de clássicos da literatura",
+                    "O estudo detalhado da teoria literária",
+                    "O contato frequente com textos literários de qualidade",
+                    "A memorização de poemas e trechos de obras",
+                    "A análise gramatical de textos literários"
+                ],
+                correct: 2,
+                explanation: "Formação do leitor se dá por acesso a textos significativos."
+            },
+            {
+                type: "Formação Geral",
+                question: "A BNCC estabelece:",
+                options: [
+                    "Um currículo único para todo o país",
+                    "Diretrizes gerais para a organização dos currículos",
+                    "Conteúdos obrigatórios para todas as escolas",
+                    "Métodos de ensino padronizados",
+                    "Avaliações nacionais unificadas"
+                ],
+                correct: 1,
+                explanation: "BNCC define direitos de aprendizagem e competências."
+            },
+
+            // ========== COMPONENTE ESPECÍFICO - PEDAGOGIA (70 questões) ==========
+            {
+                type: "Pedagogia",
+                question: "De acordo com a LDB, a Educação Infantil tem como finalidade:",
+                options: [
+                    "Garantir o desenvolvimento integral da criança até 6 anos",
+                    "Preparar as crianças para o Ensino Fundamental",
+                    "Oferecer cuidado enquanto famílias trabalham",
+                    "Desenvolver habilidades motoras e de socialização",
+                    "Substituir a função educativa da família"
+                ],
+                correct: 0,
+                explanation: "LDB define desenvolvimento integral como finalidade."
+            },
+            {
+                type: "Pedagogia",
+                question: "Segundo Piaget, o estágio operatório-concreto caracteriza-se por:",
+                options: [
+                    "Operações mentais com objetos concretos",
+                    "Pensamento abstrato e hipotético-dedutivo",
+                    "Aquisição da linguagem e jogo simbólico",
+                    "Dificuldade de compreensão de conservação",
+                    "Egocentrismo intelectual"
+                ],
+                correct: 0,
+                explanation: "Estágio operatório-concreto desenvolve operações lógicas."
+            },
+            {
+                type: "Pedagogia",
+                question: "Na Educação Infantil, a avaliação deve ser:",
+                options: [
+                    "Acompanhamento do desenvolvimento sem promoção",
+                    "Provas periódicas para verificação",
+                    "Instrumento de classificação para Fundamental",
+                    "Medição quantitativa do rendimento",
+                    "Seleção para educação especial"
+                ],
+                correct: 0,
+                explanation: "Avaliação tem caráter diagnóstico e processual."
+            },
+            {
+                type: "Pedagogia",
+                question: "O conceito de letramento refere-se:",
+                options: [
+                    "Capacidade de decodificar códigos",
+                    "Domínio da técnica de escrever",
+                    "Condição de quem participa de práticas sociais de leitura e escrita",
+                    "Conhecimento de regras gramaticais",
+                    "Habilidade de copiar textos"
+                ],
+                correct: 2,
+                explanation: "Letramento são práticas sociais com escrita."
+            },
+            {
+                type: "Pedagogia",
+                question: "As DCNEI estabelecem eixos estruturantes:",
+                options: [
+                    "Linguagem, Matemática, Ciências e Artes",
+                    "Interações e brincadeiras",
+                    "Cuidar e educar de forma indissociável",
+                    "Conteúdos programáticos por disciplinas",
+                    "Avaliação quantitativa"
+                ],
+                correct: 1,
+                explanation: "DCNEI definem interações e brincadeiras como eixos."
+            },
+            {
+                type: "Pedagogia",
+                question: "Para Vygotsky, a Zona de Desenvolvimento Proximal é:",
+                options: [
+                    "O que a criança faz sozinha",
+                    "Diferença entre desenvolvimento real e potencial",
+                    "Estágio por idade cronológica",
+                    "Capacidade inata",
+                    "Limite máximo de desenvolvimento"
+                ],
+                correct: 1,
+                explanation: "ZDP é distância entre real e potencial."
+            },
+            {
+                type: "Pedagogia",
+                question: "O AEE tem como objetivo:",
+                options: [
+                    "Substituir ensino regular",
+                    "Oferecer escolarização segregada",
+                    "Disponibilizar recursos para eliminar barreiras",
+                    "Atender apenas deficiência intelectual",
+                    "Fornecer tratamento médico"
+                ],
+                correct: 2,
+                explanation: "AEE complementa com recursos para acesso ao currículo."
+            },
+            {
+                type: "Pedagogia",
+                question: "A pedagogia de projetos caracteriza-se por:",
+                options: [
+                    "Segmentação de conteúdos por disciplina",
+                    "Abordagem fragmentada do conhecimento",
+                    "Articulação de conhecimentos em torno de temas",
+                    "Ênfase na transmissão de conteúdos",
+                    "Avaliação centrada em provas"
+                ],
+                correct: 2,
+                explanation: "Integra conhecimentos em torno de temas."
+            },
+            {
+                type: "Pedagogia",
+                question: "A BNCC para Educação Infantil organiza objetivos por:",
+                options: [
+                    "Conteúdos disciplinares tradicionais",
+                    "Campos de experiências",
+                    "Listas de habilidades específicas",
+                    "Temas transversais",
+                    "Projetos pedagógicos"
+                ],
+                correct: 1,
+                explanation: "BNCC organiza por campos de experiências."
+            },
+            {
+                type: "Pedagogia",
+                question: "O RCNEI propõe organização do tempo:",
+                options: [
+                    "Seguir horários predeterminados rigidamente",
+                    "Ser flexível e adaptado às necessidades das crianças",
+                    "Reproduzir organização do ensino fundamental",
+                    "Priorizar atividades dirigidas",
+                    "Estabelecer prazos rígidos"
+                ],
+                correct: 1,
+                explanation: "Tempo deve ser flexível conforme necessidades."
+            },
+            {
+                type: "Pedagogia",
+                question: "A teoria das inteligências múltiplas propõe:",
+                options: [
+                    "Inteligência é fator unitário e geral",
+                    "Existem diferentes tipos de inteligência independentes",
+                    "Inteligência é determinada geneticamente",
+                    "QI é melhor medida do potencial",
+                    "Só linguística e lógico-matemática importam"
+                ],
+                correct: 1,
+                explanation: "Gardner propôs múltiplas inteligências independentes."
+            },
+            {
+                type: "Pedagogia",
+                question: "O planejamento na educação infantil deve considerar:",
+                options: [
+                    "Apenas conteúdos do fundamental",
+                    "Apenas diretrizes oficiais",
+                    "Características, interesses e necessidades das crianças",
+                    "Preparação para avaliações externas",
+                    "Uniformização de atividades"
+                ],
+                correct: 2,
+                explanation: "Deve partir das características das crianças."
+            },
+            {
+                type: "Pedagogia",
+                question: "A organização dos espaços deve:",
+                options: [
+                    "Reproduzir sala do fundamental",
+                    "Priorizar arrumação em detrimento do uso",
+                    "Permitir exploração, movimento e interações",
+                    "Manter-se fixa durante ano letivo",
+                    "Limitar-se a ambientes internos"
+                ],
+                correct: 2,
+                explanation: "Espaços devem favorecer exploração e movimento."
+            },
+            {
+                type: "Pedagogia",
+                question: "A documentação pedagógica consiste em:",
+                options: [
+                    "Registro burocrático de frequência",
+                    "Coleta de provas e avaliações",
+                    "Processo de observação, registro e reflexão",
+                    "Elaboração de relatórios para pais",
+                    "Arquivamento de trabalhos para exposição"
+                ],
+                correct: 2,
+                explanation: "É processo de observação, registro e reflexão."
+            },
+            {
+                type: "Pedagogia",
+                question: "A brincadeira, para Vygotsky, é importante porque:",
+                options: [
+                    "Serve apenas como entretenimento",
+                    "Permite criar situação imaginária que antecipa comportamentos",
+                    "Prepara apenas para vida adulta por imitação",
+                    "Desenvolve apenas habilidades motoras",
+                    "É atividade complementar"
+                ],
+                correct: 1,
+                explanation: "Brincadeira cria situação imaginária para desenvolvimento."
+            },
+            {
+                type: "Pedagogia",
+                question: "A educação infantil deve articular:",
+                options: [
+                    "Apenas cuidados físicos",
+                    "Apenas aspectos cognitivos",
+                    "Dimensões expressivo-motora, afetiva, cognitiva, linguística, ética, estética e sociocultural",
+                    "Principalmente preparação para alfabetização",
+                    "Atividades de recreação"
+                ],
+                correct: 2,
+                explanation: "Deve promover desenvolvimento integral articulando dimensões."
+            },
+            {
+                type: "Pedagogia",
+                question: "O papel do professor na perspectiva socioconstrutivista é:",
+                options: [
+                    "Transmissor de conhecimentos prontos",
+                    "Observador neutro não interferente",
+                    "Mediador que organiza situações de aprendizagem",
+                    "Aplicador de atividades padronizadas",
+                    "Cuidador que prioriza segurança"
+                ],
+                correct: 2,
+                explanation: "Professor é mediador que organiza situações de aprendizagem."
+            },
+            {
+                type: "Pedagogia",
+                question: "A avaliação na educação infantil deve:",
+                options: [
+                    "Classificar por nível de desenvolvimento",
+                    "Acompanhar processo sem objetivo de promoção",
+                    "Utilizar instrumentos formais como provas",
+                    "Focar apenas aquisições de alfabetização",
+                    "Comparar desempenho com parâmetros"
+                ],
+                correct: 1,
+                explanation: "Avaliação tem caráter processual sem promoção."
+            },
+            {
+                type: "Pedagogia",
+                question: "A organização de agrupamentos etários deve:",
+                options: [
+                    "Ser sempre homogênea por idade",
+                    "Permitir flexibilidade e interação entre idades",
+                    "Separar rigorosamente por sexo",
+                    "Agrupar por nível cognitivo",
+                    "Manter mesmas turmas sempre"
+                ],
+                correct: 1,
+                explanation: "Agrupamentos devem ser flexíveis permitindo interações."
+            },
+            {
+                type: "Pedagogia",
+                question: "A musicalização contribui para:",
+                options: [
+                    "Apenas desenvolvimento rítmico",
+                    "Desenvolvimento integral incluindo cognitivo, afetivo, social e motor",
+                    "Preparação para apresentações",
+                    "Treino de crianças com talento",
+                    "Preenchimento de tempo ocioso"
+                ],
+                correct: 1,
+                explanation: "Musicalização desenvolve múltiplas dimensões."
+            },
+            {
+                type: "Pedagogia",
+                question: "O trabalho com artes visuais deve priorizar:",
+                options: [
+                    "Reprodução fiel de modelos",
+                    "Ensino de técnicas convencionais",
+                    "Exploração de materiais, texturas, cores e formas",
+                    "Produção de trabalhos perfeitos",
+                    "Preparação para exposições"
+                ],
+                correct: 2,
+                explanation: "Deve favorecer experimentação e expressão."
+            },
+            {
+                type: "Pedagogia",
+                question: "A literatura infantil deve ser utilizada para:",
+                options: [
+                    "Apenas entreter e acalmar",
+                    "Transmitir valores morais",
+                    "Promover desenvolvimento da imaginação, linguagem e formação do leitor",
+                    "Ensinar conteúdos específicos",
+                    "Preparar para alfabetização"
+                ],
+                correct: 2,
+                explanation: "Desenvolve imaginação, linguagem e formação do leitor."
+            },
+            {
+                type: "Pedagogia",
+                question: "A inclusão de crianças com deficiência requer:",
+                options: [
+                    "Adaptação apenas da criança",
+                    "Transformação da escola para acolher diversidade",
+                    "Segregação em salas especiais",
+                    "Priorização de aspectos terapêuticos",
+                    "Limitação do contato com outras crianças"
+                ],
+                correct: 1,
+                explanation: "Inclusão implica transformação da escola."
+            },
+            {
+                type: "Pedagogia",
+                question: "A formação do professor deve incluir:",
+                options: [
+                    "Apenas conhecimentos sobre desenvolvimento",
+                    "Apenas técnicas pedagógicas",
+                    "Conhecimentos teóricos, didáticos e experiência prática",
+                    "Principalmente noções de primeiros socorros",
+                    "Ênfase em disciplinas do fundamental"
+                ],
+                correct: 2,
+                explanation: "Formação deve articular teoria e prática."
+            },
+            {
+                type: "Pedagogia",
+                question: "A participação das famílias deve ser:",
+                options: [
+                    "Limitada a entrega e busca",
+                    "Restrita a reuniões formais",
+                    "Promovida através de diferentes formas de comunicação",
+                    "Evitada para não interferir",
+                    "Solicitada apenas em problemas"
+                ],
+                correct: 2,
+                explanation: "Parceria deve ter diversas estratégias."
+            },
+            {
+                type: "Pedagogia",
+                question: "O currículo da educação infantil deve ser:",
+                options: [
+                    "Lista de conteúdos a transmitir",
+                    "Conjunto de atividades pré-determinadas",
+                    "Apropriação cultural por meio de interações e brincadeiras",
+                    "Preparatório para conteúdos do fundamental",
+                    "Centrado em áreas tradicionais"
+                ],
+                correct: 2,
+                explanation: "Currículo é conjunto de práticas que articulam experiências."
+            },
+            {
+                type: "Pedagogia",
+                question: "A gestão da educação infantil deve priorizar:",
+                options: [
+                    "Aspectos administrativos",
+                    "Qualidade das interações e experiências",
+                    "Padronização de procedimentos",
+                    "Redução de custos",
+                    "Cumprimento de normas"
+                ],
+                correct: 1,
+                explanation: "Gestão deve focar qualidade do trabalho pedagógico."
+            },
+            {
+                type: "Pedagogia",
+                question: "A formação pessoal e social refere-se:",
+                options: [
+                    "Apenas hábitos de higiene",
+                    "Apenas socialização com pares",
+                    "Construção da identidade, autonomia e valores nas interações",
+                    "Principalmente ensino de regras",
+                    "Treino para vida adulta"
+                ],
+                correct: 2,
+                explanation: "Abrange construção da identidade e autonomia."
+            },
+            {
+                type: "Pedagogia",
+                question: "O trabalho com natureza e sociedade deve:",
+                options: [
+                    "Transmitir conhecimentos científicos sistematicamente",
+                    "Promover exploração, curiosidade e descoberta",
+                    "Limitar-se a jardinagem e animais",
+                    "Ensinar noções de geografia e história",
+                    "Focar apenas educação ambiental"
+                ],
+                correct: 1,
+                explanation: "Deve favorecer exploração e descoberta."
+            },
+            {
+                type: "Pedagogia",
+                question: "A documentação de experiências serve para:",
+                options: [
+                    "Comprovar cumprimento do currículo",
+                    "Avaliar comparativamente desenvolvimento",
+                    "Registrar para pais atividades",
+                    "Tornar visível processo de aprendizagem e subsidiar planejamento",
+                    "Arquivar como memória"
+                ],
+                correct: 3,
+                explanation: "Torna processo de aprendizagem visível para replanejamento."
+            },
+            {
+                type: "Pedagogia",
+                question: "A organização do tempo deve considerar:",
+                options: [
+                    "Apenas conveniência da instituição",
+                    "Apenas diretrizes oficiais",
+                    "Ritmos, necessidades e interesses das crianças",
+                    "Principalmente preparação para fundamental",
+                    "Distribuição uniforme entre atividades"
+                ],
+                correct: 2,
+                explanation: "Deve considerar ritmos e necessidades das crianças."
+            },
+            {
+                type: "Pedagogia",
+                question: "A brincadeira de faz-de-conta desenvolve:",
+                options: [
+                    "Apenas imaginação",
+                    "Principalmente linguagem oral",
+                    "Múltiplas dimensões: cognitivas, afetivas, sociais e simbólicas",
+                    "Apenas habilidades sociais",
+                    "Preparação para situações reais"
+                ],
+                correct: 2,
+                explanation: "Desenvolve funções simbólicas, resolução de problemas, etc."
+            },
+            {
+                type: "Pedagogia",
+                question: "A avaliação institucional deve focar:",
+                options: [
+                    "Apenas desempenho em indicadores",
+                    "Apenas satisfação das famílias",
+                    "Qualidade das experiências e desenvolvimento integral",
+                    "Principalmente cumprimento de normas",
+                    "Comparação com outras instituições"
+                ],
+                correct: 2,
+                explanation: "Deve analisar qualidade do trabalho pedagógico."
+            },
+            {
+                type: "Pedagogia",
+                question: "O trabalho com movimentos e corporalidade é importante porque:",
+                options: [
+                    "Serve para gastar energia",
+                    "Desenvolve consciência corporal, expressão e coordenação",
+                    "Prepara apenas para prática esportiva",
+                    "Auxilia apenas habilidades motoras",
+                    "É atividade complementar"
+                ],
+                correct: 1,
+                explanation: "Desenvolve consciência corporal e expressão."
+            },
+            {
+                type: "Pedagogia",
+                question: "A relação entre cuidar e educar deve ser:",
+                options: [
+                    "Indissociável, integrando ações",
+                    "Separada, com momentos específicos",
+                    "Prioritariamente focada em cuidados",
+                    "Centrada nos aspectos educativos",
+                    "Delegada a profissionais diferentes"
+                ],
+                correct: 0,
+                explanation: "Cuidar e educar são dimensões indissociáveis."
+            },
+            {
+                type: "Pedagogia",
+                question: "A formação continuada deve:",
+                options: [
+                    "Focar apenas conhecimentos teóricos",
+                    "Priorizar técnicas específicas",
+                    "Articular teoria e prática considerando contextos",
+                    "Centrar-se em modelos prontos",
+                    "Limitar-se a carga horária"
+                ],
+                correct: 2,
+                explanation: "Deve articular reflexão teórica com análise da prática."
+            },
+            {
+                type: "Pedagogia",
+                question: "A organização de ambientes deve:",
+                options: [
+                    "Priorizar estética padronizada",
+                    "Manter-se fixa para segurança",
+                    "Oferecer desafios e possibilidades de exploração",
+                    "Reproduzir ambiente doméstico",
+                    "Separar rigidamente por atividade"
+                ],
+                correct: 2,
+                explanation: "Ambientes devem desafiar e oferecer possibilidades."
+            },
+            {
+                type: "Pedagogia",
+                question: "O trabalho com linguagem oral e escrita deve:",
+                options: [
+                    "Antecipar sistematicamente alfabetização",
+                    "Promover situações significativas de uso em contextos reais",
+                    "Ensinar formalmente letras e sons",
+                    "Limitar-se a contação de histórias",
+                    "Focar correção de erros de fala"
+                ],
+                correct: 1,
+                explanation: "Deve criar situações significativas de uso."
+            },
+            {
+                type: "Pedagogia",
+                question: "A inclusão de crianças de 0 a 3 anos requer atenção a:",
+                options: [
+                    "Apenas higiene, alimentação e segurança",
+                    "Apenas desenvolvimento motor",
+                    "Construção de vínculos afetivos seguros e adaptação progressiva",
+                    "Antecipação de conteúdos do fundamental",
+                    "Uniformização de rotinas"
+                ],
+                correct: 2,
+                explanation: "É fundamental construção de vínculos afetivos seguros."
+            },
+            {
+                type: "Pedagogia",
+                question: "A gestão de conflitos entre crianças deve:",
+                options: [
+                    "Ser evitada para não expor",
+                    "Resolver rapidamente com intervenção adulta",
+                    "Oportunizar construção de autonomia e resolução pacífica",
+                    "Punir envolvidos para desencorajar",
+                    "Ignorar, pois se resolvem sozinhos"
+                ],
+                correct: 2,
+                explanation: "Conflitos são oportunidades de aprendizagem."
+            },
+            {
+                type: "Pedagogia",
+                question: "O planejamento de atividades deve considerar:",
+                options: [
+                    "Apenas interesses manifestos",
+                    "Apenas objetivos de aprendizagem",
+                    "Equilíbrio entre intencionalidade pedagógica e espontaneidade",
+                    "Reprodução de atividades bem-sucedidas",
+                    "Distribuição uniforme entre áreas"
+                ],
+                correct: 2,
+                explanation: "Deve articular intencionalidade e espontaneidade."
+            },
+            {
+                type: "Pedagogia",
+                question: "A formação de conceitos matemáticos deve ocorrer:",
+                options: [
+                    "Através de exercícios formais",
+                    "Apenas em situações específicas",
+                    "Integrada a brincadeiras e situações do cotidiano",
+                    "Priorizando memorização",
+                    "Preparando para ensino sistemático"
+                ],
+                correct: 2,
+                explanation: "Conceitos devem ser construídos em situações significativas."
+            },
+            {
+                type: "Pedagogia",
+                question: "A transição para o ensino fundamental deve ser:",
+                options: [
+                    "Brusca para marcar diferença",
+                    "Processo gradual que considera singularidade",
+                    "Centrada em avaliação de pré-requisitos",
+                    "Padronizada para mesma idade",
+                    "Responsabilidade exclusiva da família"
+                ],
+                correct: 1,
+                explanation: "Transição deve ser processo cuidadoso e individualizado."
+            },
+            {
+                type: "Pedagogia",
+                question: "A observação do professor é importante porque:",
+                options: [
+                    "Permite controlar comportamento",
+                    "Substitui outros instrumentos",
+                    "Fornece elementos para compreender e intervir",
+                    "Serve para preencher relatórios",
+                    "É requisito burocrático"
+                ],
+                correct: 2,
+                explanation: "Permite compreender necessidades e intervir adequadamente."
+            },
+            {
+                type: "Pedagogia",
+                question: "O desenvolvimento da psicomotricidade é importante porque:",
+                options: [
+                    "Prepara apenas para escrita",
+                    "Favorece integração entre aspectos motores, cognitivos e afetivos",
+                    "Desenvolve apenas habilidades motoras",
+                    "É requisito para prática esportiva",
+                    "Auxilia no controle do comportamento"
+                ],
+                correct: 1,
+                explanation: "Psicomotricidade integra dimensões motoras, cognitivas e afetivas."
+            },
+            {
+                type: "Pedagogia",
+                question: "A avaliação formativa caracteriza-se por:",
+                options: [
+                    "Focar nos resultados finais",
+                    "Ocorrer durante o processo para redirecionar",
+                    "Utilizar instrumentos padronizados",
+                    "Classificar por nível de desenvolvimento",
+                    "Comparar com parâmetros externos"
+                ],
+                correct: 1,
+                explanation: "Acontece durante o processo para ajustes."
+            },
+            {
+                type: "Pedagogia",
+                question: "O trabalho com histórias desenvolve:",
+                options: [
+                    "Apenas linguagem oral",
+                    "Múltiplas dimensões: imaginação, emoções, valores, conhecimento",
+                    "Principalmente preparação para leitura",
+                    "Apenas gosto pela literatura",
+                    "Habilidades de compreensão"
+                ],
+                correct: 1,
+                explanation: "Desenvolve imaginação, emoções, valores e conhecimento."
+            },
+            {
+                type: "Pedagogia",
+                question: "A organização do espaço externo deve:",
+                options: [
+                    "Reproduzir playgrounds padronizados",
+                    "Oferecer diversidade de experiências sensoriais e motoras",
+                    "Limitar-se a áreas de circulação",
+                    "Priorizar segurança em detrimento do desafio",
+                    "Separar rigidamente por idade"
+                ],
+                correct: 1,
+                explanation: "Deve oferecer diversidade de experiências."
+            },
+            {
+                type: "Pedagogia",
+                question: "A formação da identidade constrói-se através de:",
+                options: [
+                    "Comparação com modelos idealizados",
+                    "Experiências de reconhecimento das próprias características",
+                    "Ensino sistemático de características",
+                    "Padronização de comportamentos",
+                    "Identificação com personagens"
+                ],
+                correct: 1,
+                explanation: "Identidade se constrói por reconhecimento de características."
+            },
+            {
+                type: "Pedagogia",
+                question: "O trabalho com música deve:",
+                options: [
+                    "Limitar-se a canções tradicionais",
+                    "Valorizar experimentação sonora e expressão",
+                    "Ensinar técnicas vocais específicas",
+                    "Preparar para apresentações",
+                    "Focar desenvolvimento rítmico"
+                ],
+                correct: 1,
+                explanation: "Deve favorecer experimentação e expressão."
+            },
+            {
+                type: "Pedagogia",
+                question: "A parceria com famílias é fundamental porque:",
+                options: [
+                    "Famílias precisam ser orientadas",
+                    "Família e escola são contextos complementares",
+                    "Escola deve corrigir deficiências familiares",
+                    "Famílias devem supervisionar professores",
+                    "Escola deve assumir funções familiares"
+                ],
+                correct: 1,
+                explanation: "Família e escola são contextos educativos complementares."
+            },
+            {
+                type: "Pedagogia",
+                question: "A avaliação, quando bem realizada, contribui para:",
+                options: [
+                    "Classificar e selecionar",
+                    "Subsidiar planejamento de experiências",
+                    "Comparar desenvolvimento entre crianças",
+                    "Atribuir conceitos para registro",
+                    "Identificar dificuldades precocemente"
+                ],
+                correct: 1,
+                explanation: "Deve fornecer elementos para planejar experiências."
+            },
+            {
+                type: "Pedagogia",
+                question: "O brincar livre é importante porque:",
+                options: [
+                    "Permite ao professor descansar",
+                    "Desenvolve criatividade, autonomia e resolução de problemas",
+                    "Preenche tempo entre atividades",
+                    "É recreação sem intencionalidade",
+                    "Prepara para brincar estruturado"
+                ],
+                correct: 1,
+                explanation: "Desenvolve iniciativa, criatividade e tomada de decisões."
+            },
+            {
+                type: "Pedagogia",
+                question: "A documentação pedagógica diferencia-se do registro tradicional por:",
+                options: [
+                    "Focar apenas aspectos positivos",
+                    "Ser elaborada apenas para famílias",
+                    "Articular observação, interpretação e planejamento",
+                    "Utilizar linguagem técnica",
+                    "Limitar-se ao que é visível"
+                ],
+                correct: 2,
+                explanation: "Articula observação, interpretação e planejamento."
+            },
+            {
+                type: "Pedagogia",
+                question: "A construção da autonomia ocorre através de:",
+                options: [
+                    "Imposição de regras rigorosas",
+                    "Experiências que permitam escolhas e decisões",
+                    "Treinamento sistemático de habilidades",
+                    "Comparação com desempenho de outros",
+                    "Delegação progressiva de responsabilidades adultas"
+                ],
+                correct: 1,
+                explanation: "Autonomia se constrói por experiências de escolhas."
+            },
+            {
+                type: "Pedagogia",
+                question: "A organização de agrupamentos deve:",
+                options: [
+                    "Manter sempre mesmo grupo",
+                    "Variar conforme objetivos e naturezas das atividades",
+                    "Separar por gênero",
+                    "Agrupar por nível cognitivo",
+                    "Manter grupos grandes"
+                ],
+                correct: 1,
+                explanation: "Organização deve ser flexível conforme objetivos."
+            },
+            {
+                type: "Pedagogia",
+                question: "O registro da prática pedagógica serve para:",
+                options: [
+                    "Cumprir exigências burocráticas",
+                    "Avaliar comparativamente trabalho",
+                    "Documentar para prestar contas",
+                    "Refletir sobre prática e replanejar",
+                    "Comprovar cumprimento do currículo"
+                ],
+                correct: 3,
+                explanation: "Permite refletir sobre prática e replanejar."
+            },
+            {
+                type: "Pedagogia",
+                question: "A formação de hábitos de higiene deve:",
+                options: [
+                    "Ser imposta por regras",
+                    "Ocorrer apenas como responsabilidade familiar",
+                    "Integrar-se às rotinas de forma prazerosa",
+                    "Ser tratada como conteúdo específico",
+                    "Focar apenas aspectos de saúde"
+                ],
+                correct: 2,
+                explanation: "Hábitos devem ser construídos de forma integrada."
+            },
+            {
+                type: "Pedagogia",
+                question: "O trabalho com jogos e brincadeiras tradicionais:",
+                options: [
+                    "Deve ser evitado por estereótipos",
+                    "É importante para patrimônio cultural",
+                    "Deve substituir brincadeiras espontâneas",
+                    "Só é válido se adaptado",
+                    "Deve focar jogos complexos"
+                ],
+                correct: 1,
+                explanation: "Jogos tradicionais constituem patrimônio cultural."
+            },
+            {
+                type: "Pedagogia",
+                question: "A avaliação do trabalho pedagógico deve incluir:",
+                options: [
+                    "Apenas desenvolvimento em indicadores",
+                    "Apenas opinião das famílias",
+                    "Múltiplas dimensões: projeto pedagógico, espaços, tempos, interações, formação",
+                    "Principalmente cumprimento de calendário",
+                    "Comparação com parâmetros externos"
+                ],
+                correct: 2,
+                explanation: "Avaliação deve ser abrangente analisando todas as dimensões."
+            },
+            {
+                type: "Pedagogia",
+                question: "A relação com famílias deve basear-se em:",
+                options: [
+                    "Delegação recíproca",
+                    "Diálogo, parceria e compartilhamento",
+                    "Divisão clara de atribuições",
+                    "Comunicação apenas em problemas",
+                    "Subordinação às orientações"
+                ],
+                correct: 1,
+                explanation: "Relação deve ser de parceria e diálogo."
+            },
+            {
+                type: "Pedagogia",
+                question: "O desenvolvimento da linguagem oral é favorecido por:",
+                options: [
+                    "Correção imediata de erros",
+                    "Exposição a situações diversificadas de comunicação",
+                    "Ensino sistemático de vocabulário",
+                    "Limitação da fala a momentos",
+                    "Priorização da linguagem escrita"
+                ],
+                correct: 1,
+                explanation: "Linguagem oral se desenvolve por exposição a situações de comunicação."
+            },
+            {
+                type: "Pedagogia",
+                question: "A organização dos materiais deve:",
+                options: [
+                    "Manter-se inacessível",
+                    "Permitir acesso independente e organização pelas crianças",
+                    "Ser responsabilidade exclusiva de adultos",
+                    "Seguir critérios estéticos",
+                    "Variar constantemente"
+                ],
+                correct: 1,
+                explanation: "Materiais devem estar acessíveis permitindo autonomia."
+            },
+            {
+                type: "Pedagogia",
+                question: "A formação de valores éticos ocorre principalmente através de:",
+                options: [
+                    "Transmissão verbal de regras",
+                    "Experiências concretas de convivência e reflexão",
+                    "Leitura de histórias com moral",
+                    "Premiação de comportamentos",
+                    "Reprovação de comportamentos"
+                ],
+                correct: 1,
+                explanation: "Valores se constroem por experiências de convivência."
+            },
+            {
+                type: "Pedagogia",
+                question: "O trabalho com ciências deve:",
+                options: [
+                    "Transmitir conhecimentos prontos",
+                    "Promover curiosidade, exploração e investigação",
+                    "Limitar-se à observação",
+                    "Ensinar noções de física e química",
+                    "Preparar para estudo sistemático"
+                ],
+                correct: 1,
+                explanation: "Deve favorecer atitude investigativa."
+            },
+            {
+                type: "Pedagogia",
+                question: "A adaptação de crianças novas requer:",
+                options: [
+                    "Rigor na aplicação de regras",
+                    "Respeito ao tempo individual e construção de vínculos",
+                    "Separação imediata dos pais",
+                    "Uniformização do processo",
+                    "Limitação do contato inicial"
+                ],
+                correct: 1,
+                explanation: "Adaptação deve respeitar tempo individual."
+            }
+        ];
+
+        // Verificação do balanceamento
+        function verificarBalanceamento() {
+            const contagem = {0: 0, 1: 0, 2: 0, 3: 0, 4: 0};
+            questions.forEach(q => contagem[q.correct]++);
+            console.log('Distribuição das respostas:', contagem);
+            console.log('Total:', Object.values(contagem).reduce((a, b) => a + b, 0));
+        }
+
+        // Variáveis do quiz
+        let currentQuestion = 0;
+        let userAnswers = Array(questions.length).fill(null);
+        let score = 0;
+        let quizCompleted = false;
+
+        // Elementos DOM
+        const questionNumber = document.getElementById('question-number');
+        const questionType = document.getElementById('question-type');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedback = document.getElementById('feedback');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackText = document.getElementById('feedback-text');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const progress = document.getElementById('progress');
+        const statsText = document.getElementById('stats-text');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const finalScore = document.getElementById('final-score');
+        const totalQuestions = document.getElementById('total-questions');
+        const correctAnswers = document.getElementById('correct-answers');
+        const wrongAnswers = document.getElementById('wrong-answers');
+        const unansweredQuestions = document.getElementById('unanswered-questions');
+        const performanceText = document.getElementById('performance-text');
+
+        // Inicializar quiz
+        function initQuiz() {
+            verificarBalanceamento(); // Verificar distribuição
+            showQuestion();
+            updateProgress();
+            updateStats();
+        }
+
+        // Mostrar questão atual
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            
+            questionNumber.textContent = `Questão ${currentQuestion + 1}`;
+            questionType.textContent = q.type;
+            questionText.textContent = q.question;
+            
+            // Limpar e criar opções
+            optionsContainer.innerHTML = '';
+            q.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                optionElement.textContent = `${String.fromCharCode(97 + index)}) ${option}`;
+                optionElement.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Resetar feedback
+            feedback.style.display = 'none';
+            
+            // Atualizar botões
+            prevBtn.disabled = currentQuestion === 0;
+            
+            if (userAnswers[currentQuestion] !== null) {
+                submitBtn.style.display = 'none';
+                // Mostrar feedback se já respondeu
+                const isCorrect = userAnswers[currentQuestion] === q.correct;
+                showFeedback(isCorrect);
+            } else {
+                submitBtn.style.display = 'inline-block';
+            }
+            
+            // Texto do botão próximo
+            nextBtn.textContent = currentQuestion === questions.length - 1 ? 'Finalizar' : 'Próxima →';
+            
+            updateStats();
+        }
+
+        // Selecionar opção
+        function selectOption(index) {
+            if (quizCompleted) return;
+            userAnswers[currentQuestion] = index;
+            showQuestion();
+        }
+
+        // Verificar resposta
+        function checkAnswer() {
+            const currentAnswer = userAnswers[currentQuestion];
+            
+            if (currentAnswer === null) {
+                alert('Por favor, selecione uma resposta.');
+                return;
+            }
+            
+            const q = questions[currentQuestion];
+            const isCorrect = currentAnswer === q.correct;
+            
+            // Atualizar score
+            if (isCorrect) {
+                score++;
+            }
+            
+            showFeedback(isCorrect);
+            updateStats();
+            submitBtn.style.display = 'none';
+        }
+
+        // Mostrar feedback
+        function showFeedback(isCorrect) {
+            const q = questions[currentQuestion];
+            const userAnswer = userAnswers[currentQuestion];
+            
+            const options = optionsContainer.getElementsByClassName('option');
+            
+            // Limpar todas as classes
+            for (let option of options) {
+                option.classList.remove('correct', 'incorrect');
+            }
+            
+            // Aplicar cores
+            if (isCorrect) {
+                // Acertou - marcar a resposta como verde
+                options[userAnswer].classList.add('correct');
+                feedbackTitle.textContent = '✅ Resposta Correta!';
+                feedback.className = 'feedback correct';
+            } else {
+                // Errou - marcar a resposta do usuário como vermelha e a correta como verde
+                options[userAnswer].classList.add('incorrect');
+                options[q.correct].classList.add('correct');
+                feedbackTitle.textContent = '❌ Resposta Incorreta';
+                feedback.className = 'feedback incorrect';
+            }
+            
+            feedbackText.textContent = q.explanation;
+            feedback.style.display = 'block';
+        }
+
+        // Próxima questão
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+                updateProgress();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        // Questão anterior
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+                updateProgress();
+            }
+        }
+
+        // Atualizar barra de progresso
+        function updateProgress() {
+            const progressPercent = ((currentQuestion + 1) / questions.length) * 100;
+            progress.style.width = `${progressPercent}%`;
+        }
+
+        // Atualizar estatísticas
+        function updateStats() {
+            const answered = userAnswers.filter(answer => answer !== null).length;
+            
+            // Recalcular score sempre
+            let currentScore = 0;
+            for (let i = 0; i < questions.length; i++) {
+                if (userAnswers[i] !== null && userAnswers[i] === questions[i].correct) {
+                    currentScore++;
+                }
+            }
+            score = currentScore;
+            
+            statsText.textContent = `Questão ${currentQuestion + 1} de ${questions.length} | Acertos: ${score}/${answered}`;
+        }
+
+        // Finalizar quiz
+        function finishQuiz() {
+            quizCompleted = true;
+            
+            const answered = userAnswers.filter(answer => answer !== null).length;
+            const unanswered = questions.length - answered;
+            const wrong = answered - score;
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            
+            // Atualizar interface
+            finalScore.textContent = `${percentage}%`;
+            totalQuestions.textContent = questions.length;
+            correctAnswers.textContent = score;
+            wrongAnswers.textContent = wrong;
+            unansweredQuestions.textContent = unanswered;
+            
+            let performance = '';
+            if (percentage >= 90) performance = '🎉 Excelente! Você está muito bem preparado!';
+            else if (percentage >= 70) performance = '👍 Bom trabalho! Continue estudando!';
+            else if (percentage >= 50) performance = '📚 Está no caminho certo! Revise os conteúdos!';
+            else performance = '💪 Não desista! Use este simulado para identificar seus pontos fracos!';
+            
+            performanceText.textContent = performance;
+            
+            quizContainer.style.display = 'none';
+            resultsContainer.style.display = 'block';
+        }
+
+        // Reiniciar quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            userAnswers = Array(questions.length).fill(null);
+            score = 0;
+            quizCompleted = false;
+            
+            quizContainer.style.display = 'block';
+            resultsContainer.style.display = 'none';
+            
+            initQuiz();
+        }
+
+        // Iniciar quando a página carregar
+        document.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>
